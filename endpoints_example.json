@@ -1,0 +1,51 @@
+{
+  "endpoints": [
+    {
+      "name": "Get tutti gli utenti",
+      "url": "https://jsonplaceholder.typicode.com/users",
+      "method": "GET",
+      "expected": {
+        "status_code": 200,
+        "max_response_time_ms": 2000,
+        "required_keys": ["id", "name", "email"]
+      }
+    },
+    {
+      "name": "Get singolo post",
+      "url": "https://jsonplaceholder.typicode.com/posts/1",
+      "method": "GET",
+      "expected": {
+        "status_code": 200,
+        "max_response_time_ms": 1500,
+        "required_keys": ["id", "title", "body", "userId"]
+      }
+    },
+    {
+      "name": "Crea nuovo post",
+      "url": "https://jsonplaceholder.typicode.com/posts",
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "title": "Test post",
+        "body": "Contenuto del post di test",
+        "userId": 1
+      },
+      "expected": {
+        "status_code": 201,
+        "max_response_time_ms": 2000,
+        "required_keys": ["id", "title"]
+      }
+    },
+    {
+      "name": "Endpoint inesistente (404 atteso)",
+      "url": "https://jsonplaceholder.typicode.com/posts/99999",
+      "method": "GET",
+      "expected": {
+        "status_code": 404,
+        "max_response_time_ms": 2000
+      }
+    }
+  ]
+}
